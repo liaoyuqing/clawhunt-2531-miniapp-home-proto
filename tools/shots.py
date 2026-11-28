@@ -2,7 +2,7 @@
 """ClawHunt 2531 交付证据生成：真实 playwright 渲染 + 断言 + 截图。
 不手搓任何图片；每张图都是 chromium 对本仓库 HTML 的真实截图。
 """
-import json, os, sys, hashlib
+import json, os, sys, hashlib, re
 from playwright.sync_api import sync_playwright
 
 ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[1])
@@ -11,6 +11,9 @@ os.makedirs(CHK, exist_ok=True)
 BASE = "file:///" + ROOT.replace("\\", "/") + "/"
 
 ENTRY_NAMES = ["资源大厅","资源地图","活动","会议室预订","访客登记","报修","会员动态","我的权益"]
+EXPECTED = ["ph-01-zhiyuan-dating.html","ph-02-zhiyuan-ditu.html","ph-03-huodong.html",
+            "ph-04-huiyishi-yuding.html","ph-05-fangke-dengji.html","ph-06-baoxiu.html",
+            "ph-07-huiyuan-dongtai.html","ph-08-wode-quanyi.html"]
 rows = []          # (ac, item, expect, actual, evidence)
 shots = []         # (file, w, h, bytes)
 
@@ -46,7 +49,10 @@ with sync_playwright() as pw:
     log("AC1", "金刚区入口名称逐字", "|".join(ENTRY_NAMES), "|".join(names), "docs/checks/home-authed.png")
 
     hrefs = pg.eval_on_selector_all("[data-entry]", "els => els.map(e => e.getAttribute('href'))")
-    log("AC1", "8 个入口均带跳转链接", 8, sum(1 for h in hrefs if h and "placeholder.html" in h), "docs/checks/home-authed.png")
+    log("AC1", "8 个入口均带静态跳转链接（文件名写死在 HTML 里）", 8,
+        sum(1 for h in hrefs if h and re.match(r"^ph-\d{2}-[a-z0-9-]+\.html$", h)), "docs/checks/home-authed.png")
+    statics = sorted(h for h in hrefs if h)
+    log("AC1", "8 个跳转目标互不相同", 8, len(set(statics)), "docs/checks/home-authed.png")
 
     # 轮播 / 消息红点 / 站点切换
     banner_n = pg.eval_on_selector_all("[data-banner] .slide", "e => e.length")
@@ -88,13 +94,30 @@ with sync_playwright() as pw:
         p2.wait_for_load_state("load"); p2.wait_for_timeout(320)
         url = p2.url
         shown = p2.eval_on_selector_all("[data-ph-name]", "els => els.map(e=>e.textContent).join('|')")
-        ready = p2.eval_on_selector("[data-ph]", "e => e.getAttribute('data-ph-ready')")
-        hit = ("name=" in url) and (name in shown) and ready == "1"
+        static = p2.eval_on_selector("[data-ph]", "e => e.getAttribute('data-ph-static')")
+        fname = url.rsplit("/", 1)[-1]
+        hit = static == "1" and fname == EXPECTED[i - 1] and (name in shown)
         click_ok += 1 if hit else 0
         log("AC1", f"入口 {i}「{name}」点击后占位页显示目标名", "True", hit, f"docs/checks/placeholder-entry-{i}.png")
         shot(p2, f"placeholder-entry-{i}.png", w=375, h=812, full=False)
         p2.close()
     log("AC1", "8 个入口点击跳转命中占位数", 8, click_ok, "docs/checks/placeholder-entry-1.png … placeholder-entry-8.png")
+
+    # ── 关闭 JavaScript 后跳转仍可用（证明不依赖脚本）──────
+    nojs = browser.new_context(viewport={"width":375,"height":812}, java_script_enabled=False)
+    p3 = nojs.new_page()
+    p3.goto(BASE + "home-authed.html"); p3.wait_for_timeout(300)
+    nj_href = p3.eval_on_selector_all("[data-entry]", "els => els.map(e => e.getAttribute('href'))")
+    p3.click('[data-entry="资源大厅"]'); p3.wait_for_load_state("load"); p3.wait_for_timeout(300)
+    nj_url = p3.url.rsplit("/", 1)[-1]
+    nj_name = p3.inner_text("[data-ph-name]")
+    nj_static = p3.eval_on_selector("[data-ph]", "e => e.getAttribute('data-ph-static')")
+    log("AC1", "关闭 JavaScript 后 8 个入口 href 仍为静态文件名", 8,
+        sum(1 for h in nj_href if h and re.match(r"^ph-\d{2}-[a-z0-9-]+\.html$", h)), "docs/checks/ac-states.log")
+    log("AC1", "关闭 JavaScript 后点击「资源大厅」落点", "ph-01-zhiyuan-dating.html", nj_url, "docs/checks/ac-states.log")
+    log("AC1", "关闭 JavaScript 后占位页目标名仍可见", "资源大厅", nj_name.strip(), "docs/checks/ac-states.log")
+    log("AC1", "占位页带静态标记 data-ph-static", "1", nj_static, "docs/checks/ac-states.log")
+    nojs.close()
 
     # ── 访客态 ─────────────────────────────────────────────
     pg = ctx.new_page()

@@ -2,7 +2,8 @@ AC编号｜状态项｜期望值｜实测值｜证据文件
 AC1｜画板尺寸（宽×高）｜375x812｜375x812｜docs/checks/home-authed.png
 AC1｜金刚区入口数量｜8｜8｜docs/checks/home-authed.png
 AC1｜金刚区入口名称逐字｜资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益｜资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益｜docs/checks/home-authed.png
-AC1｜8 个入口均带跳转链接｜8｜8｜docs/checks/home-authed.png
+AC1｜8 个入口均带静态跳转链接（文件名写死在 HTML 里）｜8｜8｜docs/checks/home-authed.png
+AC1｜8 个跳转目标互不相同｜8｜8｜docs/checks/home-authed.png
 AC1｜轮播 Banner 张数｜3｜3｜docs/checks/home-authed.png
 AC1｜消息入口未读数（红点）｜3｜3｜docs/checks/home-authed.png
 AC1｜站点切换面板可打开 / 站点数｜True/3｜True/3｜docs/checks/home-authed.png
@@ -20,6 +21,10 @@ AC1｜入口 6「报修」点击后占位页显示目标名｜True｜True｜docs
 AC1｜入口 7「会员动态」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-7.png
 AC1｜入口 8「我的权益」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-8.png
 AC1｜8 个入口点击跳转命中占位数｜8｜8｜docs/checks/placeholder-entry-1.png … placeholder-entry-8.png
+AC1｜关闭 JavaScript 后 8 个入口 href 仍为静态文件名｜8｜8｜docs/checks/ac-states.log
+AC1｜关闭 JavaScript 后点击「资源大厅」落点｜ph-01-zhiyuan-dating.html｜ph-01-zhiyuan-dating.html｜docs/checks/ac-states.log
+AC1｜关闭 JavaScript 后占位页目标名仍可见｜资源大厅｜资源大厅｜docs/checks/ac-states.log
+AC1｜占位页带静态标记 data-ph-static｜1｜1｜docs/checks/ac-states.log
 AC2｜访客态资源区+动态区的「认证后可见」提示卡数｜2｜2｜docs/checks/home-guest.png
 AC2｜访客态全文「认证后可见」出现次数（含顶部引导条）｜3｜3｜docs/checks/home-guest.png
 AC2｜访客态精选资源卡片数（应为 0，不置灰、不泄露标题）｜0｜0｜docs/checks/home-guest.png

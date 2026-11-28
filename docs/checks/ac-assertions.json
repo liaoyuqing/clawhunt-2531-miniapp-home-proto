@@ -25,7 +25,15 @@
  },
  {
   "ac": "AC1",
-  "item": "8 个入口均带跳转链接",
+  "item": "8 个入口均带静态跳转链接（文件名写死在 HTML 里）",
+  "expect": "8",
+  "actual": "8",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "8 个跳转目标互不相同",
   "expect": "8",
   "actual": "8",
   "evidence": "docs/checks/home-authed.png",
@@ -165,6 +173,38 @@
   "expect": "8",
   "actual": "8",
   "evidence": "docs/checks/placeholder-entry-1.png … placeholder-entry-8.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "关闭 JavaScript 后 8 个入口 href 仍为静态文件名",
+  "expect": "8",
+  "actual": "8",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "关闭 JavaScript 后点击「资源大厅」落点",
+  "expect": "ph-01-zhiyuan-dating.html",
+  "actual": "ph-01-zhiyuan-dating.html",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "关闭 JavaScript 后占位页目标名仍可见",
+  "expect": "资源大厅",
+  "actual": "资源大厅",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "占位页带静态标记 data-ph-static",
+  "expect": "1",
+  "actual": "1",
+  "evidence": "docs/checks/ac-states.log",
   "pass": true
  },
  {

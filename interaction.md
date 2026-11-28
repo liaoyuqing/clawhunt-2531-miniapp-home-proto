@@ -12,7 +12,8 @@
 | `home-skeleton.html` | 首屏加载 | 375×812 | 骨架屏，7 个骨架块，无任何真实文案 |
 | `home-error.html` | 网络异常 | 375×812 | 整页插画 + 「重新加载」按钮 |
 | `home-empty-block.html` | 空区块对比 | 两帧 375×812 并排 | 左「有内容」/ 右「无内容（整块隐藏）」 |
-| `placeholder.html` | 跳转占位 | 375×812 | 读取 query 参数 `name` / `kind` / `back` 显示目标 |
+| `ph-01-zhiyuan-dating.html` … `ph-20-boke-bofangye.html` | 跳转占位（20 张） | 375×812 | 一个入口一张静态页，目标名写死在 HTML 里，不依赖脚本 |
+| `placeholder.html` | 占位页模板 | 375×812 | 上面 20 张静态页由它生成，保留作模板（读 query 参数 `name` / `kind` / `back`） |
 
 ## 2. 首页结构（自上而下，已认证态）
 
@@ -42,21 +43,23 @@
 ### 3.3 Banner 轮播与点击
 - 自动：每 **3000ms** 切一张，循环；指示点同步。
 - 手动：按下时暂停自动轮播，抬起后恢复。
-- 点击：整块跳 `placeholder.html?name=活动详情占位&kind=Banner 点击&back=home-authed.html`。
+- 点击：整块跳 `ph-10-banner-huodong-detail.html`（静态文件，HTML 源码里就写着这个 href）。
 - 调试口：`window.__banner.current()` 返回当前第几张（1–3）。
 
 ### 3.4 各区块「查看全部」
-| 区块 | 跳转目标（`name` 参数） |
+| 区块 | 跳转目标（静态文件） |
 | --- | --- |
-| 本周活动 | 活动列表 |
-| 精选资源 | 资源大厅 |
-| 会员动态 | 会员动态 |
-| 创始人播客 | 播客列表 |
+| 本周活动 | `ph-09-huodong-liebiao.html` |
+| 精选资源 | `ph-14-zhiyuan-dagang.html` |
+| 会员动态 | `ph-18-huiyuan-dongtai-quanbu.html` |
+| 创始人播客 | `ph-19-boke-liebiao.html` |
 
-跳转后统一落到 `placeholder.html`，页面顶部显示 `kind`（如「查看全部」），正文大字显示 `name`，底部说明「目标：xxx · 由 query 参数 name 传入」，并提供「返回上一页」「回到总览」两个按钮。
+每张占位页顶部显示进入方式（如「查看全部」），正文大字显示目标名，底部说明「目标：<名称> · 进入方式：<方式>」，并提供「返回上一页」「回到总览」两个按钮。**这些文字全部是页面里写死的静态文本**，关掉 JavaScript 也照样显示。
 
 ### 3.5 金刚区 8 个入口
-点击任意入口 → `placeholder.html?name=<入口名>&kind=金刚区入口&back=index.html`。占位页大字即为该入口名，8 个入口逐个可验证（截图 `docs/checks/placeholder-entry-1.png` … `placeholder-entry-8.png`）。
+点击任意入口 → 进入对应的固定静态文件：`ph-01-zhiyuan-dating.html`（资源大厅）、`ph-02-zhiyuan-ditu.html`（资源地图）、`ph-03-huodong.html`（活动）、`ph-04-huiyishi-yuding.html`（会议室预订）、`ph-05-fangke-dengji.html`（访客登记）、`ph-06-baoxiu.html`（报修）、`ph-07-huiyuan-dongtai.html`（会员动态）、`ph-08-wode-quanyi.html`（我的权益）。占位页大字即为该入口名，8 个入口逐个可验证（截图 `docs/checks/placeholder-entry-1.png` … `placeholder-entry-8.png`）。
+
+跳转不依赖 JavaScript、不依赖 query 参数：`tools/shots.py` 里用 `java_script_enabled=False` 的浏览器上下文实测过，8 个 href 仍是静态文件名，点击后落点与目标名照常正确（见 `docs/checks/ac-states.log`）。
 
 ### 3.6 卡片点击
 本周活动卡片 → 活动详情占位；精选资源行 → 资源详情占位；播客卡片 → 播客播放页占位。

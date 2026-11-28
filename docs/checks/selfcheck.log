@@ -14,7 +14,11 @@ PASS  存在 assets/measure.js
 == AC1 金刚区 8 入口 ==
 PASS  入口数量 == 8  [实际 8]
 PASS  入口名称逐字一致  [资源大厅/资源地图/活动/会议室预订/访客登记/报修/会员动态/我的权益]
-PASS  8 个入口都带 placeholder 跳转
+PASS  8 个入口都带静态跳转（不依赖 JS / query）  [ph-01-zhiyuan-dating.html]
+PASS  8 个入口的跳转目标页在仓库里真实存在  [8 个]
+PASS  占位目标页共 20 个（金刚区 8 + 查看全部 4 + Banner 1 + 活动 3 + 资源 3 + 播客 1）
+PASS  每个目标页的目标名写死在 HTML 里（不靠 JS 注入）
+PASS  全站 HTML 不再出现 query 形态的占位链接
 == AC1 其他必备元素 ==
 PASS  Banner 3 张  [实际 3]
 PASS  消息未读红点
@@ -46,4 +50,4 @@ PASS  无 <img src=http
 PASS  无 @import / url(http)
 PASS  无外部 <script src=http / <link href=http
 
-结果：40 passed, 0 failed, 共 40 条断言
+结果：44 passed, 0 failed, 共 44 条断言

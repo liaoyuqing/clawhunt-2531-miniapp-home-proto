@@ -70,28 +70,53 @@
       <div class="d">左右两版并排：左侧「精选资源」有数据；右侧数据为 0，标题、列表、「查看全部」一并消失，下方区块顺势上移。底部给出脚本量取的实测数字。</div>
       <div class="f">home-empty-block.html</div>
     </a>
-    <a class="card" href="placeholder.html?name=%E5%8D%A0%E4%BD%8D%E9%A1%B5%E7%A4%BA%E4%BE%8B&kind=%E9%93%BE%E6%8E%A5%E9%AA%8C%E8%AF%81">
+    <a class="card" href="ph-10-banner-huodong-detail.html">
       <div class="no">06 · 跳转目标</div>
-      <div class="t">占位页（读 query 参数）</div>
-      <div class="d">所有「查看全部」、Banner、活动卡、金刚区入口都跳到这一页，页面读取 name 参数显示目标名称，证明入口可点击且目标明确。</div>
-      <div class="f">placeholder.html?name=…&amp;kind=…</div>
+      <div class="t">占位页（静态，共 20 张）</div>
+      <div class="d">所有「查看全部」、Banner、活动卡、金刚区入口各自跳到一个独立的静态占位页（共 20 个，文件名即目标，例如 ph-01-zhiyuan-dating.html）。目标名写死在页面上，不依赖脚本也不依赖 query 参数，所以直接读 HTML 源码就能看到跳转去向。点这张卡看到的是 Banner 点击后的活动详情占位。</div>
+      <div class="f">ph-01 … ph-20，共 20 个静态页</div>
     </a>
   </div>
 
   <div class="sub"><i></i>金刚区 8 个入口的占位页（逐个可点）</div>
   <div class="ents">
-    <a class="ent" href="placeholder.html?name=%E8%B5%84%E6%BA%90%E5%A4%A7%E5%8E%85&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">1</span>资源大厅</a>
-    <a class="ent" href="placeholder.html?name=%E8%B5%84%E6%BA%90%E5%9C%B0%E5%9B%BE&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">2</span>资源地图</a>
-    <a class="ent" href="placeholder.html?name=%E6%B4%BB%E5%8A%A8&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">3</span>活动</a>
-    <a class="ent" href="placeholder.html?name=%E4%BC%9A%E8%AE%AE%E5%AE%A4%E9%A2%84%E8%AE%A2&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">4</span>会议室预订</a>
-    <a class="ent" href="placeholder.html?name=%E8%AE%BF%E5%AE%A2%E7%99%BB%E8%AE%B0&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">5</span>访客登记</a>
-    <a class="ent" href="placeholder.html?name=%E6%8A%A5%E4%BF%AE&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">6</span>报修</a>
-    <a class="ent" href="placeholder.html?name=%E4%BC%9A%E5%91%98%E5%8A%A8%E6%80%81&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">7</span>会员动态</a>
-    <a class="ent" href="placeholder.html?name=%E6%88%91%E7%9A%84%E6%9D%83%E7%9B%8A&kind=%E9%87%91%E5%88%9A%E5%8C%BA%E5%85%A5%E5%8F%A3&back=index.html"><span class="n">8</span>我的权益</a>
+    <a class="ent" href="ph-01-zhiyuan-dating.html"><span class="n">1</span>资源大厅</a>
+    <a class="ent" href="ph-02-zhiyuan-ditu.html"><span class="n">2</span>资源地图</a>
+    <a class="ent" href="ph-03-huodong.html"><span class="n">3</span>活动</a>
+    <a class="ent" href="ph-04-huiyishi-yuding.html"><span class="n">4</span>会议室预订</a>
+    <a class="ent" href="ph-05-fangke-dengji.html"><span class="n">5</span>访客登记</a>
+    <a class="ent" href="ph-06-baoxiu.html"><span class="n">6</span>报修</a>
+    <a class="ent" href="ph-07-huiyuan-dongtai.html"><span class="n">7</span>会员动态</a>
+    <a class="ent" href="ph-08-wode-quanyi.html"><span class="n">8</span>我的权益</a>
+  </div>
+
+  <div class="sub"><i></i>全部 20 个静态跳转目标页（文件名 = 去向）</div>
+  <div class="ents">
+    <a class="ent" href="ph-01-zhiyuan-dating.html"><span class="n">01</span>资源大厅 · 金刚区</a>
+    <a class="ent" href="ph-02-zhiyuan-ditu.html"><span class="n">02</span>资源地图 · 金刚区</a>
+    <a class="ent" href="ph-03-huodong.html"><span class="n">03</span>活动 · 金刚区</a>
+    <a class="ent" href="ph-04-huiyishi-yuding.html"><span class="n">04</span>会议室预订 · 金刚区</a>
+    <a class="ent" href="ph-05-fangke-dengji.html"><span class="n">05</span>访客登记 · 金刚区</a>
+    <a class="ent" href="ph-06-baoxiu.html"><span class="n">06</span>报修 · 金刚区</a>
+    <a class="ent" href="ph-07-huiyuan-dongtai.html"><span class="n">07</span>会员动态 · 金刚区</a>
+    <a class="ent" href="ph-08-wode-quanyi.html"><span class="n">08</span>我的权益 · 金刚区</a>
+    <a class="ent" href="ph-09-huodong-liebiao.html"><span class="n">09</span>活动列表 · 查看全部</a>
+    <a class="ent" href="ph-10-banner-huodong-detail.html"><span class="n">10</span>活动详情占位 · Banner</a>
+    <a class="ent" href="ph-11-shiji-huodong.html"><span class="n">11</span>秋季创新市集 · 活动</a>
+    <a class="ent" href="ph-12-sheji-gongzuofang.html"><span class="n">12</span>设计思维工作坊 · 活动</a>
+    <a class="ent" href="ph-13-chuangye-zaocan.html"><span class="n">13</span>创业者早餐会 · 活动</a>
+    <a class="ent" href="ph-14-zhiyuan-dagang.html"><span class="n">14</span>资源大厅 · 查看全部</a>
+    <a class="ent" href="ph-15-luyanting.html"><span class="n">15</span>云栖 1 号路演厅 · 资源</a>
+    <a class="ent" href="ph-16-gongwei.html"><span class="n">16</span>12 层开放工位 · 资源</a>
+    <a class="ent" href="ph-17-touyingyi.html"><span class="n">17</span>便携投影仪 · 资源</a>
+    <a class="ent" href="ph-18-huiyuan-dongtai-quanbu.html"><span class="n">18</span>会员动态 · 查看全部</a>
+    <a class="ent" href="ph-19-boke-liebiao.html"><span class="n">19</span>播客列表 · 查看全部</a>
+    <a class="ent" href="ph-20-boke-bofangye.html"><span class="n">20</span>播客播放页 · 播放占位</a>
   </div>
 
   <div class="note">
     <b>怎么用</b>：双击任意 <code>.html</code> 文件即可在浏览器打开，无需安装、无需起服务、无需联网。<br>
+    <b>跳转是否依赖脚本</b>：不依赖。每个入口的 <code>href</code> 都写死指向一个具体文件名（如 <code>ph-01-zhiyuan-dating.html</code>），目标页上的名称也是静态文本，直接看 HTML 源码即可读到——不需要执行 JavaScript，也不靠 query 参数传值。<br>
     <b>交互</b>：Banner 3 秒自动轮播（可点，跳活动详情占位）；顶部站点名可点，弹出 3 个站点的切换面板；整页下拉可触发刷新（页面上方出现「正在刷新…」，1 秒后变「已更新 · 刚刚」）；每个区块的「查看全部」都跳占位页。<br>
     <b>数据</b>：所有活动、资源、企业与播客均为虚构，见 <code>samples.json</code>；交互细节见 <code>interaction.md</code>。
   </div>

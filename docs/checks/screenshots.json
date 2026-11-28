@@ -7,42 +7,42 @@
  {
   "file": "placeholder-entry-1.png",
   "viewport": "375x812",
-  "bytes": 55436
+  "bytes": 54931
  },
  {
   "file": "placeholder-entry-2.png",
   "viewport": "375x812",
-  "bytes": 56535
+  "bytes": 56016
  },
  {
   "file": "placeholder-entry-3.png",
   "viewport": "375x812",
-  "bytes": 52147
+  "bytes": 51607
  },
  {
   "file": "placeholder-entry-4.png",
   "viewport": "375x812",
-  "bytes": 56991
+  "bytes": 56520
  },
  {
   "file": "placeholder-entry-5.png",
   "viewport": "375x812",
-  "bytes": 55082
+  "bytes": 54607
  },
  {
   "file": "placeholder-entry-6.png",
   "viewport": "375x812",
-  "bytes": 53198
+  "bytes": 52684
  },
  {
   "file": "placeholder-entry-7.png",
   "viewport": "375x812",
-  "bytes": 55681
+  "bytes": 55168
  },
  {
   "file": "placeholder-entry-8.png",
   "viewport": "375x812",
-  "bytes": 56425
+  "bytes": 55948
  },
  {
   "file": "home-guest.png",
@@ -52,7 +52,7 @@
  {
   "file": "home-skeleton.png",
   "viewport": "375x812",
-  "bytes": 126126
+  "bytes": 120934
  },
  {
   "file": "home-error.png",
@@ -67,6 +67,6 @@
  {
   "file": "index-overview.png",
   "viewport": "960x760",
-  "bytes": 366654
+  "bytes": 558703
  }
 ]

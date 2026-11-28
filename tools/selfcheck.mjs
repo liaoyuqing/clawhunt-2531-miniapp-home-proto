@@ -37,7 +37,14 @@ const names = [...authed.matchAll(/data-entry="([^"]+)"/g)].map(m => m[1]);
 ok("入口数量 == 8", names.length === 8, "实际 " + names.length);
 ok("入口名称逐字一致", JSON.stringify(names) === JSON.stringify(ENTRIES), names.join("/"));
 const entryHrefs = [...authed.matchAll(/data-entry="[^"]+" href="([^"]+)"/g)].map(m => m[1]);
-ok("8 个入口都带 placeholder 跳转", entryHrefs.length === 8 && entryHrefs.every(h => h.includes("placeholder.html")));
+ok("8 个入口都带静态跳转（不依赖 JS / query）", entryHrefs.length === 8 && entryHrefs.every(h => /^ph-\d{2}-[a-z0-9-]+\.html$/.test(h)), entryHrefs[0] || "");
+ok("8 个入口的跳转目标页在仓库里真实存在", entryHrefs.every(h => fs.existsSync(path.join(ROOT, h))), entryHrefs.length + " 个");
+ok("占位目标页共 20 个（金刚区 8 + 查看全部 4 + Banner 1 + 活动 3 + 资源 3 + 播客 1）",
+   fs.readdirSync(ROOT).filter(f => /^ph-\d{2}-[a-z0-9-]+\.html$/.test(f)).length === 20);
+ok("每个目标页的目标名写死在 HTML 里（不靠 JS 注入）",
+   fs.readdirSync(ROOT).filter(f => /^ph-\d{2}-/.test(f)).every(f => /<div class="ph-name" data-ph-name>[^<]+<\/div>/.test(fs.readFileSync(path.join(ROOT,f),"utf8"))));
+ok("全站 HTML 不再出现 query 形态的占位链接",
+   fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).every(f => !fs.readFileSync(path.join(ROOT,f),"utf8").includes("placeholder.html?name=")));
 
 console.log("== AC1 其他必备元素 ==");
 ok("Banner 3 张", count(authed, /class="slide[ "]/g) === 3, "实际 " + count(authed, /class="slide[ "]/g));

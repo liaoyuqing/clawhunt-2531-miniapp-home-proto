@@ -39,7 +39,8 @@ cd clawhunt-2531-miniapp-home-proto
 | `home-skeleton.html` | 首屏骨架屏（375×812，7 个骨架块） |
 | `home-error.html` | 网络异常整页重试（375×812） |
 | `home-empty-block.html` | 空区块整块隐藏前后对比（两帧 375×812 并排） |
-| `placeholder.html` | 跳转占位页，读 query 参数 `name` / `kind` / `back` |
+| `ph-01-zhiyuan-dating.html` … `ph-20-boke-bofangye.html` | **20 个静态跳转占位页**，一个入口一张，文件名即去向，目标名写死在 HTML 里 |
+| `placeholder.html` | 占位页模板（读 query 参数 `name` / `kind` / `back`）；上面 20 张静态页由它生成，保留作模板 |
 
 ## 3. 逐条复现步骤（按验收标准）
 
@@ -48,8 +49,9 @@ cd clawhunt-2531-miniapp-home-proto
 1. 打开 `home-authed.html`。
 2. 看金刚区第 1～2 行，自上而下、自左而右应为：**资源大厅、资源地图、活动、会议室预订、访客登记、报修、会员动态、我的权益**。
 3. 依次点击这 8 个入口。
-4. **预期**：每次都跳到 `placeholder.html?name=<入口名>&kind=金刚区入口`，占位页大字显示该入口名，顶部灰底标签显示「金刚区入口」，底部一行「目标：<入口名> · 由 query 参数 name 传入」。点「返回上一页」或「回到总览」可返回。
-5. **证据**：`docs/checks/home-authed.png`（8 个入口同框）、`docs/checks/placeholder-entry-1.png` … `placeholder-entry-8.png`（逐个点击后的占位页）。
+4. **预期**：每次跳到一个**固定的静态文件**，依次为 `ph-01-zhiyuan-dating.html`、`ph-02-zhiyuan-ditu.html`、`ph-03-huodong.html`、`ph-04-huiyishi-yuding.html`、`ph-05-fangke-dengji.html`、`ph-06-baoxiu.html`、`ph-07-huiyuan-dongtai.html`、`ph-08-wode-quanyi.html`。占位页大字显示该入口名，顶部灰底标签显示「金刚区入口」，底部一行「目标：<入口名> · 进入方式：金刚区入口」。点「返回上一页」或「回到总览」可返回。
+5. **关键点：跳转不依赖脚本，也不依赖 query 参数**。8 个入口的 `href` 在 HTML 源码里就是具体文件名，目标页的名称是静态文本。把浏览器 JavaScript 整个关掉再点，跳转与目标名照常显示（`tools/shots.py` 里有一条 `java_script_enabled=False` 的实测断言）。
+6. **证据**：`docs/checks/home-authed.png`（8 个入口同框）、`docs/checks/placeholder-entry-1.png` … `placeholder-entry-8.png`（逐个点击后的占位页）。
 
 同页还可复现本单范围里的其他必备元素：
 - 顶栏左侧站点名「云栖科创中心」+ 展开箭头 —— 点击弹出 3 个站点的切换面板（`docs/checks/home-authed.png`）。
@@ -101,9 +103,9 @@ cd clawhunt-2531-miniapp-home-proto
 node tools/selfcheck.mjs
 ```
 
-预期输出末行：`结果：40 passed, 0 failed, 共 40 条断言`，退出码 `0`。完整输出存档在 `docs/checks/selfcheck.log`。
+预期输出末行：`结果：44 passed, 0 failed, 共 44 条断言`，退出码 `0`。完整输出存档在 `docs/checks/selfcheck.log`。
 
-覆盖：12 个交付文件存在性、8 个入口名称逐字比对、Banner / 活动 / 资源 / 动态 / 播客数量、访客态零泄漏、骨架块数量、异常帧文案与零残留、HTML/CSS/JS 内零外部 URL。
+覆盖：13 个交付文件存在性、8 个入口名称逐字比对、8 个入口的跳转目标在仓库里真实存在、20 个静态目标页齐全且目标名写死在 HTML 里、全站不再出现 query 形态的占位链接、Banner / 活动 / 资源 / 动态 / 播客数量、访客态零泄漏、骨架块数量、异常帧文案与零残留、HTML/CSS/JS 内零外部 URL。
 
 ### 4.2 截图与 DOM 断言复跑（需要 playwright）
 
@@ -113,7 +115,7 @@ playwright install chromium
 python tools/shots.py
 ```
 
-预期输出末行：`FAIL 0`，退出码 `0`；同时重写 `docs/checks/ac-states.log`（44 行）与 14 张截图。
+预期输出末行：`FAIL 0`，退出码 `0`；同时重写 `docs/checks/ac-states.log`（49 行）与 14 张截图。
 脚本对每个状态项做真实 DOM 断言，期望值与实测值不一致就以非 0 退出码结束。
 
 ### 4.3 机器可读证据 `docs/checks/ac-states.log`
@@ -131,7 +133,10 @@ python tools/shots.py
 ├── home-skeleton.html          骨架屏
 ├── home-error.html             网络异常
 ├── home-empty-block.html       空区块对比（两帧并排）
-├── placeholder.html            跳转占位页
+├── ph-01-zhiyuan-dating.html   20 个静态跳转占位页（8 金刚区 + 4 查看全部
+├── …                              + 1 Banner + 3 活动 + 3 资源 + 1 播客）
+├── ph-20-boke-bofangye.html
+├── placeholder.html            占位页模板（静态页由它生成）
 ├── assets/
 │   ├── app.css                 全部样式（含内联 SVG 尺寸与骨架屏动画）
 │   ├── app.js                  轮播 / 站点面板 / 下拉刷新 / 占位页参数
