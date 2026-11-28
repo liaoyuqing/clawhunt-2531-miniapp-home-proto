@@ -1,0 +1,346 @@
+[
+ {
+  "ac": "AC1",
+  "item": "画板尺寸（宽×高）",
+  "expect": "375x812",
+  "actual": "375x812",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "金刚区入口数量",
+  "expect": "8",
+  "actual": "8",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "金刚区入口名称逐字",
+  "expect": "资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益",
+  "actual": "资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "8 个入口均带跳转链接",
+  "expect": "8",
+  "actual": "8",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "轮播 Banner 张数",
+  "expect": "3",
+  "actual": "3",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "消息入口未读数（红点）",
+  "expect": "3",
+  "actual": "3",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "站点切换面板可打开 / 站点数",
+  "expect": "True/3",
+  "actual": "True/3",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "已认证态精选资源条数",
+  "expect": "3",
+  "actual": "3",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "已认证态会员动态条数",
+  "expect": "2",
+  "actual": "2",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "已认证态本周活动卡片数",
+  "expect": "3",
+  "actual": "3",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC-EXTRA",
+  "item": "下拉刷新触发并复位",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC-EXTRA",
+  "item": "下拉刷新完成文案",
+  "expect": "已更新 · 刚刚",
+  "actual": "已更新 · 刚刚",
+  "evidence": "docs/checks/home-authed.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 1「资源大厅」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-1.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 2「资源地图」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-2.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 3「活动」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-3.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 4「会议室预订」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-4.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 5「访客登记」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-5.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 6「报修」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-6.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 7「会员动态」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-7.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "入口 8「我的权益」点击后占位页显示目标名",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/placeholder-entry-8.png",
+  "pass": true
+ },
+ {
+  "ac": "AC1",
+  "item": "8 个入口点击跳转命中占位数",
+  "expect": "8",
+  "actual": "8",
+  "evidence": "docs/checks/placeholder-entry-1.png … placeholder-entry-8.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态资源区+动态区的「认证后可见」提示卡数",
+  "expect": "2",
+  "actual": "2",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态全文「认证后可见」出现次数（含顶部引导条）",
+  "expect": "3",
+  "actual": "3",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态精选资源卡片数（应为 0，不置灰、不泄露标题）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态会员动态条数（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态认证提示卡数量（资源区 + 动态区）",
+  "expect": "2",
+  "actual": "2",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "访客态认证引导条存在",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC2",
+  "item": "引导条含「完成认证」按钮",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/home-guest.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "骨架屏灰块数",
+  "expect": "7",
+  "actual": "7",
+  "evidence": "docs/checks/home-skeleton.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "骨架屏真实文案字符数（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-skeleton.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "骨架屏功能卡数（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-skeleton.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "异常帧标题「网络开小差了」",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/home-error.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "异常帧「重新加载」按钮",
+  "expect": "True",
+  "actual": "True",
+  "evidence": "docs/checks/home-error.png",
+  "pass": true
+ },
+ {
+  "ac": "AC4",
+  "item": "异常帧残留旧数据条数（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-error.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "对比画板数量（左右两版）",
+  "expect": "2",
+  "actual": "2",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "两版画板尺寸（宽×高）",
+  "expect": "375x812",
+  "actual": "375x812",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "左版「精选资源」区块节点数",
+  "expect": "1",
+  "actual": "1",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "右版「精选资源」区块节点数（整块不存在）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "右版该区块「查看全部」链接数（含标题一并隐藏）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "右版页面文本不含「精选资源」孤立标题",
+  "expect": "False",
+  "actual": "False",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "左版活动区→动态区间距(px)",
+  "expect": "232",
+  "actual": "232",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "AC3",
+  "item": "右版活动区→动态区间距(px)（下方区块上移，无 >20px 空档）",
+  "expect": "14",
+  "actual": "14",
+  "evidence": "docs/checks/home-empty-block.png",
+  "pass": true
+ },
+ {
+  "ac": "ALL",
+  "item": "页面 console 错误数",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ }
+]

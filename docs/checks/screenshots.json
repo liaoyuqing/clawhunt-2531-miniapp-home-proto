@@ -1,0 +1,72 @@
+[
+ {
+  "file": "home-authed.png",
+  "viewport": "375x812",
+  "bytes": 288854
+ },
+ {
+  "file": "placeholder-entry-1.png",
+  "viewport": "375x812",
+  "bytes": 55436
+ },
+ {
+  "file": "placeholder-entry-2.png",
+  "viewport": "375x812",
+  "bytes": 56535
+ },
+ {
+  "file": "placeholder-entry-3.png",
+  "viewport": "375x812",
+  "bytes": 52147
+ },
+ {
+  "file": "placeholder-entry-4.png",
+  "viewport": "375x812",
+  "bytes": 56991
+ },
+ {
+  "file": "placeholder-entry-5.png",
+  "viewport": "375x812",
+  "bytes": 55082
+ },
+ {
+  "file": "placeholder-entry-6.png",
+  "viewport": "375x812",
+  "bytes": 53198
+ },
+ {
+  "file": "placeholder-entry-7.png",
+  "viewport": "375x812",
+  "bytes": 55681
+ },
+ {
+  "file": "placeholder-entry-8.png",
+  "viewport": "375x812",
+  "bytes": 56425
+ },
+ {
+  "file": "home-guest.png",
+  "viewport": "375x812",
+  "bytes": 307542
+ },
+ {
+  "file": "home-skeleton.png",
+  "viewport": "375x812",
+  "bytes": 126126
+ },
+ {
+  "file": "home-error.png",
+  "viewport": "375x812",
+  "bytes": 47202
+ },
+ {
+  "file": "home-empty-block.png",
+  "viewport": "800x596",
+  "bytes": 496617
+ },
+ {
+  "file": "index-overview.png",
+  "viewport": "960x760",
+  "bytes": 366654
+ }
+]

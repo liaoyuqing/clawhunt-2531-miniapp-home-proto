@@ -1,0 +1,44 @@
+AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜画板尺寸（宽×高）｜375x812｜375x812｜docs/checks/home-authed.png
+AC1｜金刚区入口数量｜8｜8｜docs/checks/home-authed.png
+AC1｜金刚区入口名称逐字｜资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益｜资源大厅|资源地图|活动|会议室预订|访客登记|报修|会员动态|我的权益｜docs/checks/home-authed.png
+AC1｜8 个入口均带跳转链接｜8｜8｜docs/checks/home-authed.png
+AC1｜轮播 Banner 张数｜3｜3｜docs/checks/home-authed.png
+AC1｜消息入口未读数（红点）｜3｜3｜docs/checks/home-authed.png
+AC1｜站点切换面板可打开 / 站点数｜True/3｜True/3｜docs/checks/home-authed.png
+AC2｜已认证态精选资源条数｜3｜3｜docs/checks/home-authed.png
+AC2｜已认证态会员动态条数｜2｜2｜docs/checks/home-authed.png
+AC3｜已认证态本周活动卡片数｜3｜3｜docs/checks/home-authed.png
+AC-EXTRA｜下拉刷新触发并复位｜True｜True｜docs/checks/home-authed.png
+AC-EXTRA｜下拉刷新完成文案｜已更新 · 刚刚｜已更新 · 刚刚｜docs/checks/home-authed.png
+AC1｜入口 1「资源大厅」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-1.png
+AC1｜入口 2「资源地图」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-2.png
+AC1｜入口 3「活动」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-3.png
+AC1｜入口 4「会议室预订」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-4.png
+AC1｜入口 5「访客登记」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-5.png
+AC1｜入口 6「报修」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-6.png
+AC1｜入口 7「会员动态」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-7.png
+AC1｜入口 8「我的权益」点击后占位页显示目标名｜True｜True｜docs/checks/placeholder-entry-8.png
+AC1｜8 个入口点击跳转命中占位数｜8｜8｜docs/checks/placeholder-entry-1.png … placeholder-entry-8.png
+AC2｜访客态资源区+动态区的「认证后可见」提示卡数｜2｜2｜docs/checks/home-guest.png
+AC2｜访客态全文「认证后可见」出现次数（含顶部引导条）｜3｜3｜docs/checks/home-guest.png
+AC2｜访客态精选资源卡片数（应为 0，不置灰、不泄露标题）｜0｜0｜docs/checks/home-guest.png
+AC2｜访客态会员动态条数（应为 0）｜0｜0｜docs/checks/home-guest.png
+AC2｜访客态认证提示卡数量（资源区 + 动态区）｜2｜2｜docs/checks/home-guest.png
+AC2｜访客态认证引导条存在｜True｜True｜docs/checks/home-guest.png
+AC2｜引导条含「完成认证」按钮｜True｜True｜docs/checks/home-guest.png
+AC4｜骨架屏灰块数｜7｜7｜docs/checks/home-skeleton.png
+AC4｜骨架屏真实文案字符数（应为 0）｜0｜0｜docs/checks/home-skeleton.png
+AC4｜骨架屏功能卡数（应为 0）｜0｜0｜docs/checks/home-skeleton.png
+AC4｜异常帧标题「网络开小差了」｜True｜True｜docs/checks/home-error.png
+AC4｜异常帧「重新加载」按钮｜True｜True｜docs/checks/home-error.png
+AC4｜异常帧残留旧数据条数（应为 0）｜0｜0｜docs/checks/home-error.png
+AC3｜对比画板数量（左右两版）｜2｜2｜docs/checks/home-empty-block.png
+AC3｜两版画板尺寸（宽×高）｜375x812｜375x812｜docs/checks/home-empty-block.png
+AC3｜左版「精选资源」区块节点数｜1｜1｜docs/checks/home-empty-block.png
+AC3｜右版「精选资源」区块节点数（整块不存在）｜0｜0｜docs/checks/home-empty-block.png
+AC3｜右版该区块「查看全部」链接数（含标题一并隐藏）｜0｜0｜docs/checks/home-empty-block.png
+AC3｜右版页面文本不含「精选资源」孤立标题｜False｜False｜docs/checks/home-empty-block.png
+AC3｜左版活动区→动态区间距(px)｜232｜232｜docs/checks/home-empty-block.png
+AC3｜右版活动区→动态区间距(px)（下方区块上移，无 >20px 空档）｜14｜14｜docs/checks/home-empty-block.png
+ALL｜页面 console 错误数｜0｜0｜docs/checks/ac-states.log

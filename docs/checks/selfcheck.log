@@ -1,0 +1,49 @@
+== 文件存在性 ==
+PASS  存在 index.html
+PASS  存在 home-authed.html
+PASS  存在 home-guest.html
+PASS  存在 home-skeleton.html
+PASS  存在 home-error.html
+PASS  存在 home-empty-block.html
+PASS  存在 placeholder.html
+PASS  存在 interaction.md
+PASS  存在 samples.json
+PASS  存在 assets/app.css
+PASS  存在 assets/app.js
+PASS  存在 assets/measure.js
+== AC1 金刚区 8 入口 ==
+PASS  入口数量 == 8  [实际 8]
+PASS  入口名称逐字一致  [资源大厅/资源地图/活动/会议室预订/访客登记/报修/会员动态/我的权益]
+PASS  8 个入口都带 placeholder 跳转
+== AC1 其他必备元素 ==
+PASS  Banner 3 张  [实际 3]
+PASS  消息未读红点
+PASS  站点切换面板 3 项
+PASS  本周活动 3 张卡
+PASS  精选资源 3 条
+PASS  会员动态 2 条
+PASS  播客卡片 1 张
+PASS  播客含时长 28:41
+== AC2 访客态 ==
+PASS  资源区认证提示卡
+PASS  动态区认证提示卡
+PASS  访客态无资源卡（应为 0）  [实际 0]
+PASS  访客态无动态条（应为 0）  [实际 0]
+PASS  认证引导条 + 完成认证按钮
+== AC3 空区块对比 ==
+PASS  对比画板两个 board
+PASS  右版无精选资源区块
+== AC4 骨架屏 / 异常 ==
+PASS  骨架块 7 个  [实际 7]
+PASS  骨架屏无功能卡
+PASS  骨架屏无资源/动态/活动数据
+PASS  异常帧标题
+PASS  异常帧重新加载按钮
+PASS  异常帧无旧数据
+== 离线自足 ==
+PASS  HTML/CSS/JS 内无任何外部 URL
+PASS  无 <img src=http
+PASS  无 @import / url(http)
+PASS  无外部 <script src=http / <link href=http
+
+结果：40 passed, 0 failed, 共 40 条断言

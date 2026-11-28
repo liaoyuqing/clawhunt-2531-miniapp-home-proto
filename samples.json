@@ -1,0 +1,219 @@
+{
+  "_meta": {
+    "note": "本文件为原型中使用的虚构演示数据，所有站点、企业、活动、资源、人物与播客均为虚构，不对应任何真实机构或个人。",
+    "viewport": "375x812",
+    "pages": [
+      "index.html",
+      "home-authed.html",
+      "home-guest.html",
+      "home-skeleton.html",
+      "home-error.html",
+      "home-empty-block.html",
+      "placeholder.html"
+    ],
+    "generated_for": "会员空间平台 · 小程序首页原型（pages/home/index）"
+  },
+  "sites": [
+    {
+      "id": "site-1",
+      "name": "云栖科创中心",
+      "sub": "主站点 · 3 栋",
+      "current": true
+    },
+    {
+      "id": "site-2",
+      "name": "云栖西溪园区",
+      "sub": "分站点 · 1 栋",
+      "current": false
+    },
+    {
+      "id": "site-3",
+      "name": "云栖滨江空间",
+      "sub": "分站点 · 2 栋",
+      "current": false
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-1",
+      "type": "活动推广",
+      "tag": "活动推广 · 本周",
+      "title": "秋季创新市集 · 报名中",
+      "subtitle": "10.24 周五 14:00 · 一层中庭",
+      "target": "活动详情占位"
+    },
+    {
+      "id": "banner-2",
+      "type": "空间公告",
+      "tag": "空间公告",
+      "title": "3 号楼电梯维护通知",
+      "subtitle": "10.21 22:00–24:00 · 请走东侧楼梯",
+      "target": "公告详情占位"
+    },
+    {
+      "id": "banner-3",
+      "type": "会员权益",
+      "tag": "会员权益",
+      "title": "会员专属：会议室 8 折",
+      "subtitle": "每月 10 次 · 权益中心领取",
+      "target": "权益详情占位"
+    }
+  ],
+  "quickEntries": [
+    {
+      "order": 1,
+      "name": "资源大厅",
+      "icon": "box",
+      "guestLocked": false
+    },
+    {
+      "order": 2,
+      "name": "资源地图",
+      "icon": "map",
+      "guestLocked": true
+    },
+    {
+      "order": 3,
+      "name": "活动",
+      "icon": "cal",
+      "guestLocked": false
+    },
+    {
+      "order": 4,
+      "name": "会议室预订",
+      "icon": "room",
+      "guestLocked": false
+    },
+    {
+      "order": 5,
+      "name": "访客登记",
+      "icon": "id",
+      "guestLocked": false
+    },
+    {
+      "order": 6,
+      "name": "报修",
+      "icon": "tool",
+      "guestLocked": false
+    },
+    {
+      "order": 7,
+      "name": "会员动态",
+      "icon": "chat",
+      "guestLocked": true
+    },
+    {
+      "order": 8,
+      "name": "我的权益",
+      "icon": "crown",
+      "guestLocked": false
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "day": "24",
+      "month": "10月",
+      "title": "秋季创新市集",
+      "date": "10.24 周五",
+      "seatsLeft": 12,
+      "seatsText": "余 12 席"
+    },
+    {
+      "id": "act-2",
+      "day": "26",
+      "month": "10月",
+      "title": "设计思维工作坊",
+      "date": "10.26 周日",
+      "seatsLeft": 6,
+      "seatsText": "余 6 席"
+    },
+    {
+      "id": "act-3",
+      "day": "29",
+      "month": "10月",
+      "title": "创业者早餐会",
+      "date": "10.29 周三",
+      "seatsLeft": 0,
+      "seatsText": "已满"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-1",
+      "badge": "会议室",
+      "title": "云栖 1 号路演厅（40 人）",
+      "org": "星澜科技"
+    },
+    {
+      "id": "res-2",
+      "badge": "工位",
+      "title": "3 号楼 12 层开放工位 · 6 席",
+      "org": "木石设计"
+    },
+    {
+      "id": "res-3",
+      "badge": "设备",
+      "title": "便携投影仪 ×2 · 当日可取",
+      "org": "云栖空间运营"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "feed-1",
+      "avatar": "木",
+      "who": "木石设计 · 会员",
+      "text": "发布了新资源：3 号楼 12 层开放工位，剩余 6 席"
+    },
+    {
+      "id": "feed-2",
+      "avatar": "星",
+      "who": "星澜科技 · 会员",
+      "text": "发起活动：设计思维工作坊，10.26 开放 20 个名额"
+    }
+  ],
+  "podcast": {
+    "id": "pod-1",
+    "episode": "第 18 期",
+    "title": "从 0 到 1 的空间运营：先做减法",
+    "guest": "嘉宾 林序",
+    "duration": "28:41",
+    "play": "播放按钮占位"
+  },
+  "states": {
+    "authed": {
+      "page": "home-authed.html",
+      "verified": true,
+      "resourceCount": 3,
+      "feedCount": 2,
+      "guideBar": false,
+      "authBlockText": null
+    },
+    "guest": {
+      "page": "home-guest.html",
+      "verified": false,
+      "resourceCount": 0,
+      "feedCount": 0,
+      "guideBar": true,
+      "authBlockText": "认证后可见",
+      "authBlockCount": 2
+    },
+    "skeleton": {
+      "page": "home-skeleton.html",
+      "skeletonBlocks": 7,
+      "copyCount": 0
+    },
+    "error": {
+      "page": "home-error.html",
+      "title": "网络开小差了",
+      "button": "重新加载",
+      "errorCode": "NET-1024"
+    },
+    "emptyBlock": {
+      "page": "home-empty-block.html",
+      "boards": 2,
+      "variantLeft": "有内容（3 条）",
+      "variantRight": "无内容（0 条）"
+    }
+  }
+}
