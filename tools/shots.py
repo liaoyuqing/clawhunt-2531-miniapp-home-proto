@@ -196,6 +196,30 @@ with sync_playwright() as pw:
     shot(pg, "home-empty-block.png", w=800, h=596, full=True)
     pg.close()
 
+    # ── standalone/ 单文件版隔离实测（目录里没有任何 css/js/图片）──
+    import tempfile, shutil
+    tmp = tempfile.mkdtemp(prefix="ch2531_")
+    for f in os.listdir(os.path.join(ROOT, "standalone")):
+        shutil.copy(os.path.join(ROOT, "standalone", f), os.path.join(tmp, f))
+    stray = [f for f in os.listdir(tmp) if not f.endswith(".html")]
+    log("AC-REPRO", "隔离目录里的非 HTML 文件数（应为 0）", 0, len(stray), "docs/checks/ac-states.log")
+    iso_ok, iso_err = 0, 0
+    for nm in ["home-authed", "home-guest", "home-skeleton", "home-error", "home-empty-block"]:
+        p4 = ctx.new_page()
+        errs4 = []
+        p4.on("console", lambda m: errs4.append(m.text) if m.type == "error" else None)
+        p4.on("pageerror", lambda e: errs4.append(str(e)))
+        p4.goto("file:///" + tmp.replace("\\", "/") + "/" + nm + ".html")
+        p4.wait_for_timeout(500)
+        v = p4.evaluate("() => { const p=document.querySelector('.phone'); const r=p.getBoundingClientRect(); return Math.round(r.width)+'x'+Math.round(r.height); }")
+        okk = (v == "375x812") and (len(errs4) == 0)
+        iso_ok += 1 if okk else 0
+        iso_err += len(errs4)
+        p4.close()
+    log("AC-REPRO", "单文件版 5 页在空目录里打开后画板尺寸均为 375x812", 5, iso_ok, "docs/checks/ac-states.log")
+    log("AC-REPRO", "单文件版 5 页的 console 错误数合计（应为 0）", 0, iso_err, "docs/checks/ac-states.log")
+    shutil.rmtree(tmp, ignore_errors=True)
+
     # ── 总览页截图 ─────────────────────────────────────────
     pg = ctx.new_page(); pg.set_viewport_size({"width":960, "height":760})
     pg.goto(BASE + "index.html"); pg.wait_for_timeout(400)

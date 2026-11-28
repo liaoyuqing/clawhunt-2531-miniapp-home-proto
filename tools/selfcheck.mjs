@@ -83,5 +83,15 @@ ok("无 <img src=http", !/<img[^>]+src="http/.test(webText));
 ok("无 @import / url(http)", !/@import|url\(\s*["']?http/.test(webText));
 ok("无外部 <script src=http / <link href=http", !/<(script|link)[^>]+(src|href)="http/.test(webText));
 
+console.log("== 单文件版（standalone/）==");
+const SADIR = path.join(ROOT, "standalone");
+const SAF = fs.existsSync(SADIR) ? fs.readdirSync(SADIR).filter(f => f.endsWith(".html")) : [];
+ok("standalone 下有 5 个单文件页面", SAF.length === 5, SAF.join(","));
+const SATXT = SAF.map(f => fs.readFileSync(path.join(SADIR, f), "utf8"));
+ok("单文件版不引用 assets/ 目录", SATXT.every(t => !t.includes("assets/")));
+ok("单文件版不引用任何外部 URL", SATXT.every(t => !/https?:\/\//.test(t)));
+ok("单文件版样式与脚本全部内联", SATXT.every(t => t.includes("<style>") && t.includes("<script>")));
+ok("单文件版页面尺寸仍是 375x812", SATXT.every(t => t.includes("width:375px;height:812px")));
+
 console.log("\n结果：" + pass + " passed, " + fail + " failed, 共 " + (pass + fail) + " 条断言");
 process.exit(fail === 0 ? 0 : 1);

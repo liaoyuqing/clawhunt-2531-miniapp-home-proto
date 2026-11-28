@@ -16,6 +16,7 @@ Banner、金刚区与内容推荐区块的**可点击静态原型**。整站离�
 | 字体 | 只用系统字体栈（PingFang SC / Microsoft YaHei / system-ui），不下载字体 |
 | 图形 | 全部为内联 SVG 或 CSS 渐变，仓库内没有一份位图用于页面渲染 |
 | 可选：重新生成截图 | Python 3 + playwright（`pip install playwright && playwright install chromium`） |
+| 零依赖单文件版 | `standalone/` 下 5 个**单文件**页面，样式与脚本全部内联，目录里不放任何 css / js / 图片——单独把这 5 个文件拷进任意空文件夹也照样正常渲染 |
 | 可选：跑静态自检 | Node.js 18+（仅用内置 `node:fs` / `node:path`，不装任何包） |
 
 ## 2. 怎么看
@@ -25,9 +26,11 @@ git clone https://github.com/liaoyuqing/clawhunt-2531-miniapp-home-proto.git
 cd clawhunt-2531-miniapp-home-proto
 ```
 
-然后**直接双击 `index.html`**（或在浏览器里拖进去）。总览页会列出 6 个状态画板与 8 个金刚区入口的直达链接。
+然后**直接双击 `index.html`**（或在浏览器里拖进去）。总览页会列出 6 个状态画板与全部 20 个跳转目标页的直达链接。
 
-不需要起本地服务器：所有跳转都是相对路径 + 标准 query 参数，`file://` 协议下正常（已在 Chromium 156 实测）。
+不需要起本地服务器：所有跳转都是相对路径指向具体文件，`file://` 协议下正常（已在 Chromium 156 实测）。
+
+**只想看单帧、不想带目录？** 用 `standalone/` 里的 5 个文件：`standalone/home-authed.html`、`home-guest.html`、`home-skeleton.html`、`home-error.html`、`home-empty-block.html`。这 5 个文件把样式与脚本全部内联进 HTML，**单独拷进一个空文件夹也能正常打开**。已实测：把它们单独拷进一个没有任何 css / js / 图片的空目录，画板仍为 375×812、金刚区仍为 8 个入口、console 错误 0。
 
 ### 各页面直达
 

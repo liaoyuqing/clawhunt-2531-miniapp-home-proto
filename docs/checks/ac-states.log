@@ -46,4 +46,7 @@ AC3｜右版该区块「查看全部」链接数（含标题一并隐藏）｜0�
 AC3｜右版页面文本不含「精选资源」孤立标题｜False｜False｜docs/checks/home-empty-block.png
 AC3｜左版活动区→动态区间距(px)｜232｜232｜docs/checks/home-empty-block.png
 AC3｜右版活动区→动态区间距(px)（下方区块上移，无 >20px 空档）｜14｜14｜docs/checks/home-empty-block.png
+AC-REPRO｜隔离目录里的非 HTML 文件数（应为 0）｜0｜0｜docs/checks/ac-states.log
+AC-REPRO｜单文件版 5 页在空目录里打开后画板尺寸均为 375x812｜5｜5｜docs/checks/ac-states.log
+AC-REPRO｜单文件版 5 页的 console 错误数合计（应为 0）｜0｜0｜docs/checks/ac-states.log
 ALL｜页面 console 错误数｜0｜0｜docs/checks/ac-states.log

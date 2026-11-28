@@ -49,5 +49,11 @@ PASS  HTML/CSS/JS 内无任何外部 URL
 PASS  无 <img src=http
 PASS  无 @import / url(http)
 PASS  无外部 <script src=http / <link href=http
+== 单文件版（standalone/）==
+PASS  standalone 下有 5 个单文件页面  [home-authed.html,home-empty-block.html,home-error.html,home-guest.html,home-skeleton.html]
+PASS  单文件版不引用 assets/ 目录
+PASS  单文件版不引用任何外部 URL
+PASS  单文件版样式与脚本全部内联
+PASS  单文件版页面尺寸仍是 375x812
 
-结果：44 passed, 0 failed, 共 44 条断言
+结果：49 passed, 0 failed, 共 49 条断言

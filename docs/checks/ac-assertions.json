@@ -376,6 +376,30 @@
   "pass": true
  },
  {
+  "ac": "AC-REPRO",
+  "item": "隔离目录里的非 HTML 文件数（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
+  "ac": "AC-REPRO",
+  "item": "单文件版 5 页在空目录里打开后画板尺寸均为 375x812",
+  "expect": "5",
+  "actual": "5",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
+  "ac": "AC-REPRO",
+  "item": "单文件版 5 页的 console 错误数合计（应为 0）",
+  "expect": "0",
+  "actual": "0",
+  "evidence": "docs/checks/ac-states.log",
+  "pass": true
+ },
+ {
   "ac": "ALL",
   "item": "页面 console 错误数",
   "expect": "0",
